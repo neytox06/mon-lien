@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Je t’aime 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="love-page">
+
+  <h1 class="love-text">
+    Je t’aime ❤️ · I love you 💕 · Te amo 💖 · Ich liebe dich 💘 · Ti amo 💞 · 愛してる 💗 · 사랑해 💓
+  </h1>
+
+  <div class="heart-container" id="heartContainer"></div>
+
+  <script>
+    const container = document.getElementById("heartContainer");
+    const totalHearts = 150;
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2 + 50;
+
+    // Formule du cœur
+    function heartShape(t) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+      return { x, y };
+    }
+
+    for (let i = 0; i < totalHearts; i++) {
+      const heart = document.createElement("div");
+      heart.classList.add("tiny-heart");
+      container.appendChild(heart);
+
+      const t = (i / totalHearts) * Math.PI * 2;
+      const pos = heartShape(t);
+
+      const targetX = centerX + pos.x * 15;
+      const targetY = centerY + pos.y * 15;
+
+      const startX = Math.random() * window.innerWidth;
+      const startY = Math.random() * window.innerHeight;
+
+      heart.style.left = startX + "px";
+      heart.style.top = startY + "px";
+
+      setTimeout(() => {
+        heart.style.left = targetX + "px";
+        heart.style.top = targetY + "px";
+      }, 100 + i * 30);
+    }
+  </script>
+
+</body>
+</html>

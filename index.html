@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts-container"></div>
+
+  <h1>HAPPY VALENTINE'S DAY 💖</h1>
+  <h2>Audrey 💘</h2>
+
+  <div class="gift" onclick="goToPage()">🎁❤️</div>
+  <p>Clique sur le cadeau en cœur pour entrer</p>
+
+  <script>
+    function goToPage() {
+      window.location.href = "date.html";
+    }
+
+    // Génération des cœurs
+    const container = document.querySelector('.hearts-container');
+
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+      heart.style.fontSize = 20 + Math.random() * 30 + 'px';
+      container.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>

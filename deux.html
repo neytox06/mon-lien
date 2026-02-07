@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Choisis ton surprise 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts-container"></div>
+
+  <h1>Une surprise t’attend 💕</h1>
+  <p>Choisis ce que tu veux découvrir, Audrey 💘</p>
+
+  <div class="choices romantic">
+    <div class="choice romantic-photo" onclick="location.href='photo.html'">
+      <span class="icon">📸</span>
+      <span class="text">Nos Photos</span>
+    </div>
+
+    <div class="choice romantic-message" onclick="location.href='message.html'">
+      <span class="icon">💌</span>
+      <span class="text">Mon Message</span>
+    </div>
+  </div>
+
+  <script>
+    const container = document.querySelector('.hearts-container');
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+      heart.style.fontSize = 20 + Math.random() * 30 + 'px';
+      container.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>

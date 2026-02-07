@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Test musique</title>
+</head>
+<body>
+
+  <audio id="music.mp3" src="music.mp3/music.mp3"></audio>
+
+  <button onclick="playMusic()">🎵 Lancer la musique</button>
+
+  <script>
+    function playMusic() {
+      const audio = document.getElementById("music");
+      audio.play().catch(error => {
+        console.log("Erreur :", error);
+      });
+    }
+  </script>
+
+</body>
+</html>

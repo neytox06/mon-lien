@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nos Photos 💕</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hearts-container"></div>
+
+<h1>Notre gallery 💖</h1>
+
+<div class="gallery">
+    <img src="photos1.jpg" alt="Photo 1">
+    <img src="photos2.jpg" alt="Photo 2">
+    <img src="photos3.jpg" alt="Photo 3">
+    <img src="photos4.jpg" alt="Photo 4">
+    <img src="photos5.jpg" alt="Photo 5">
+    <img src="photos6.jpg" alt="Photo 6">
+    <img src="photos7.jpg" alt="Photo 7">
+</div>
+
+<script>
+    const container = document.querySelector('.hearts-container');
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 3 + Math.random() * 4 + 's';
+        heart.style.fontSize = 20 + Math.random() * 25 + 'px';
+        container.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>
